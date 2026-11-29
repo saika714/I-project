@@ -35,3 +35,9 @@ Desktop.ini
 /Reports/*.zip
 
 # Keep Assets/**/*.meta, Packages/packages-lock.json, ProjectSettings and Docs tracked.
+
+# Quest build outputs and generated caches
+/.utmp/
+*.apk
+/Assets/Unity.VisualScripting.Generated/
+/Assets/Unity.VisualScripting.Generated.meta

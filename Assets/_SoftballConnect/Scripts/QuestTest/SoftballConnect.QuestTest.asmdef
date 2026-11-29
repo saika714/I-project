@@ -1,0 +1,8 @@
+{
+  "name": "SoftballConnect.QuestTest",
+  "references": [
+    "Unity.InputSystem",
+    "Unity.XR.CoreUtils"
+  ],
+  "noEngineReferences": false
+}

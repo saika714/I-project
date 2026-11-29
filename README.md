@@ -29,6 +29,8 @@ I-project/
 - [GitHubでの共同作業ルール](Docs/CONTRIBUTING.md)
 - [開発・Unityアセット編集のルール](Docs/DEVELOPMENT_RULES.md)
 - [Editor操作・設定・テスト手順](Docs/EDITOR_GUIDE.md)
+- [Meta Questのセットアップ手順](Docs/META_QUEST_SETUP.md)
+- [Quest版ゲームの起動・操作](Docs/QUEST_VR_GAME.md)
 - [初期監査と仕様との差分](Docs/PROJECT_AUDIT.md)
 - [旧アセットの整理](Docs/LEGACY_CLEANUP.md)
 - [レポート用の4枚の画像](Reports/README.md)

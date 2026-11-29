@@ -1,0 +1,5 @@
+{
+  "name": "SoftballConnect.VR",
+  "references": ["SoftballConnect.Runtime", "SoftballConnect.Domain", "SoftballConnect.Application", "Unity.ugui"],
+  "noEngineReferences": false
+}

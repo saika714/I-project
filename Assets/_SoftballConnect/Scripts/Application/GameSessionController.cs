@@ -80,6 +80,12 @@ namespace SoftballConnect.Application
             State = GameState.Prepare; stateTime = 0; ResetPitch(); StateChanged?.Invoke(State);
         }
         public void SetPaused(bool paused) { Paused = paused; }
+        // Rebase after a tracking discontinuity so the next sweep cannot cross the room.
+        public void SynchronizeInputPose()
+        {
+            input.Reset();
+            previousBat = BatPose = input.Sample(0).BatPose;
+        }
         void ResetPitch()
         {
             input.Reset(); hasSwung = false; flight = null;

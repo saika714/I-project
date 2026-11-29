@@ -164,3 +164,23 @@ Phase 0〜1の自動検証と人によるPC操作確認は区別する。実物�
 一時コピーのUnity 6000.6.8f1で**EditMode 25/25、通常PlayMode 5/5、ReportCapture 1/1が成功**。結果は`TestResults/Cleanup/`に保存した。新しい画像キャプチャ共通処理を使った既存シーン完走・入力・言語・打者視点も通過。元のEditorは開いたままにして検証した。
 
 レポート用のスタジアム全景・投球・接触・英語の開始UIを各1920×1080のPNGで保存し、4枚とも目視確認した。画像と説明は[Reports](../Reports/README.md)にまとめ、ZIPもローカル配布用に用意した。撮影用の俯瞰カメラと頭の向き以外、ゲームのシミュレーションは通常と同じ処理を使用する。実物入力・Standalone・HMDの未検証項目は引き続き残る。
+
+
+## 2026-11-29 — Quest版ゲームの接続実装
+
+- `Stadium_VR`にHMD姿勢、右手追跡バット、視線で選択するWorld Spaceメニューを追加。
+- 位置合わせ、グリップによる打撃有効化、追跡喪失時の停止、リセンター後の再校正、再開時と投球開始時の判定姿勢同期を実装。
+- Unity 6000.6.8f1のC#コンパイラーとプロジェクトのAndroid向け参照でApplication / Runtime / VR / Editorアセンブリのコンパイル成功。起動中UnityのログでもVRアセンブリのコンパイル・配置を確認。
+- `python3 Tools/run-vr-input-tests.py`: **11項目PASS**。追跡取得・喪失・復帰、グリップ解除、補間速度、リセット、未消費の投球待ちフレーム、判定姿勢同期、既存5球ループと再挑戦を確認。
+- `python3 Tools/validate_project.py`: PASS。追加/編集した実装・文書の差分空白チェック: PASS。
+- **未検証**: VR版APKビルド/起動、両眼表示と頭の追跡、実物コントローラーの握り・軸・長さ・接触判定、World Space UIの見え方と選択、日本語フォント、リセンター/スリープ/追跡喪失/復帰、実機での5球・試合・走塁・得点・音、性能/FPS/GC、長時間と安全性。QuestTestの結果をStadium_VRの成功として扱わない。
+- 現在の確認用Scene Listは維持。本番への切替は`Softball Connect > Quest Game > Use VR Game Scene List`を使用。
+
+手順: [Quest版ゲームの起動・操作](QUEST_VR_GAME.md)。
+
+## 2026-11-29 — QuestTest実機表示確認
+
+- UnityのログでAPKビルド成功を確認（約7分52秒）。
+- USBデバッグ接続とQuestへのインストールを確認。ADBから確認用アプリを起動し、QuestTest起動・OpenXRのFOCUSED状態をログで確認。
+- 利用者がHMD内で「見えた」と報告。頭の追跡精度・性能の測定は未実施。
+- Stadium_VRの実機動作は別途未検証。

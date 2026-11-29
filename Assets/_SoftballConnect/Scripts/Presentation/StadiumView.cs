@@ -101,6 +101,17 @@ namespace SoftballConnect.Presentation
             Present(0);
         }
 
+        // XR presentation follows the latest tracked pose even while the simulation is paused.
+        public void PresentTrackedBat(BatPose pose)
+        {
+            var grip = ToUnity(pose.Grip);
+            var tip = ToUnity(pose.Tip);
+            batRig.position = grip;
+            batModel.position = (grip + tip) * 0.5f;
+            batModel.up = (tip - grip).normalized;
+            batModel.localScale = new Vector3(settings.BatRadius * 2, settings.BatLength * 0.5f, settings.BatRadius * 2);
+        }
+
         void ConfigureCamera(GameConfig config)
         {
             var theme = config.Visuals;
