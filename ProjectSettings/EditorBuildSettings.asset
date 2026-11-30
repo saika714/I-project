@@ -6,17 +6,8 @@ EditorBuildSettings:
   serializedVersion: 2
   m_Scenes:
   - enabled: 1
-    path: Assets/_SoftballConnect/Scenes/QuestTest.unity
-    guid: fe0e56429aea47299b72eab402745c59
-  - enabled: 0
-    path: Assets/_SoftballConnect/Scenes/Bootstrap.unity
-    guid: 8d491feb63e534032a7227ee61735069
-  - enabled: 0
-    path: Assets/_SoftballConnect/Scenes/MainMenu.unity
-    guid: 059a8ceaaa53c4653af3577abc4b87c1
-  - enabled: 0
-    path: Assets/_SoftballConnect/Scenes/Stadium_PC.unity
-    guid: 4d05d55abac184b828a2a93ba02a5bae
+    path: Assets/_SoftballConnect/Scenes/Stadium_VR.unity
+    guid: 4d644c930e9940b3bcd00f82853874d3
   m_configObjects:
     com.unity.xr.management.loader_settings: {fileID: 11400000, guid: d79c41fcc02f44ba0bde36e0498c2f4d, type: 2}
     com.unity.xr.openxr.settings4: {fileID: 11400000, guid: d0c578b038c5d4186bdc7eb51e57f075, type: 2}

@@ -31,6 +31,7 @@ I-project/
 - [Editor操作・設定・テスト手順](Docs/EDITOR_GUIDE.md)
 - [Meta Questのセットアップ手順](Docs/META_QUEST_SETUP.md)
 - [Quest版ゲームの起動・操作](Docs/QUEST_VR_GAME.md)
+- [VR版の操作ガイド（プレイヤー向け）](Docs/VR_CONTROLS.md)
 - [初期監査と仕様との差分](Docs/PROJECT_AUDIT.md)
 - [旧アセットの整理](Docs/LEGACY_CLEANUP.md)
 - [レポート用の4枚の画像](Reports/README.md)

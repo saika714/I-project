@@ -12,16 +12,17 @@ namespace SoftballConnect.VR
     {
         public GameConfig Config;
         [Tooltip("Controller-local direction from grip towards the virtual bat tip.")]
-        public Vector3 BatDirection = Vector3.up;
+        public Vector3 BatDirection = Vector3.forward;
         public Vector3 GripOffset = Vector3.zero;
         public GameSessionController Session { get; private set; }
         public bool Ready => floorReady && head.Tracked && handTracked && focused && worn;
         public bool Calibrated { get; private set; }
         public bool Japanese { get; private set; }
         public string Status { get; private set; }
+        public bool GripHeld { get; private set; }
         public Camera PlayerCamera => stadium.ViewRig.PlayerCamera;
-        public Vector3 PanelPosition => PlayerCamera.transform.position + new Vector3(0, -0.05f, 2);
-        public Quaternion PanelRotation => Quaternion.identity;
+        public Vector3 PanelPosition => PlayerCamera.transform.position + PanelRotation * new Vector3(0, -0.05f, 2);
+        public Quaternion PanelRotation => Quaternion.Euler(0, PlayerCamera.transform.eulerAngles.y, 0);
         public bool MenuVisible => !started || Session.Paused || Session.State == GameState.Feedback || Session.State == GameState.RoundResult;
         readonly QuestHeadPoseSource head = new QuestHeadPoseSource();
         readonly QuestBatInputSource bat = new QuestBatInputSource();
@@ -31,7 +32,7 @@ namespace SoftballConnect.VR
         StadiumView stadium;
         QuestWorldMenu menu;
         bool handTracked, floorReady, focused = true, worn = true, started;
-        bool lastA, lastB, lastTrigger;
+        bool lastA, lastB, lastTrigger, initialized;
         float accumulator, floorPoll;
         const float Step = 1f / 120;
 
@@ -44,6 +45,7 @@ namespace SoftballConnect.VR
             menu = new GameObject("VR Menu").AddComponent<QuestWorldMenu>();
             menu.transform.SetParent(transform, false);
             menu.Initialize(this);
+            initialized = true;
         }
 
         void CreateGame(GameMode mode)
@@ -70,14 +72,14 @@ namespace SoftballConnect.VR
             observedSubsystems.Clear();
         }
         void TrackingOriginChanged(XRInputSubsystem subsystem) { Pause(); Calibrated = false; }
-        void BeforeRender() { if (stadium != null) stadium.ViewRig.Present(0); }
+        void BeforeRender() { if (initialized && stadium != null && stadium.ViewRig != null) stadium.ViewRig.Present(0); }
         void OnApplicationFocus(bool value) { focused = value; if (!value) Pause(); }
         void OnApplicationPause(bool value) { if (value) Pause(); }
         public void Pause() { Session?.SetPaused(true); accumulator = 0; bat.Reset(); }
 
         void Update()
         {
-            if (stadium == null) return;
+            if (!initialized || stadium == null || stadium.ViewRig == null) return;
             float dt = Mathf.Min(Time.unscaledDeltaTime, 0.1f);
             stadium.ViewRig.Present(dt);
             var hmd = InputDevices.GetDeviceAtXRNode(XRNode.Head);
@@ -102,6 +104,7 @@ namespace SoftballConnect.VR
             handTracked &= right.TryGetFeatureValue(CommonUsages.devicePosition, out Vector3 position);
             handTracked &= right.TryGetFeatureValue(CommonUsages.deviceRotation, out Quaternion rotation);
             bool grip = Button(right, CommonUsages.gripButton);
+            GripHeld = handTracked && grip;
             bool a = Button(right, CommonUsages.primaryButton);
             bool b = Button(right, CommonUsages.secondaryButton);
             bool trigger = Button(right, CommonUsages.triggerButton);
@@ -117,8 +120,8 @@ namespace SoftballConnect.VR
                     !floorReady ? "Waiting for floor tracking" : "Waiting for right controller";
             }
             else Status = !Calibrated ? "Look towards the pitcher, then select ALIGN" : Session.Paused ? "Paused - select START / RESUME" : "Hold right GRIP and swing";
-            if (b && !lastB) { if (Session.Paused) Resume(); else Pause(); }
-            if (MenuVisible && ((trigger && !lastTrigger) || (a && !lastA))) menu.Select();
+            if (b && !lastB) { Pause(); menu.Place(); }
+            if (MenuVisible && ((trigger && !lastTrigger) || (a && !lastA))) menu.Select(a && !lastA);
             Session.RunRequested = Ready && !Session.Paused && Session.State == GameState.BaseRunning && a;
             lastA = a; lastB = b; lastTrigger = trigger;
             if (!Session.Paused)
@@ -163,6 +166,7 @@ namespace SoftballConnect.VR
         public void Next()
         {
             if (!Ready || !Calibrated) return;
+            Session.SetPaused(false);
             if (Session.State == GameState.RoundResult) Session.Restart();
             else Session.Next();
             Resume();
@@ -171,5 +175,20 @@ namespace SoftballConnect.VR
         public void ChangeMode() { CreateGame(Session.Mode == GameMode.Practice ? GameMode.Match : GameMode.Practice); menu.Place(); }
         public void CyclePitch() { Session.CyclePracticePitch(); }
         public void ToggleLanguage() { Japanese = !Japanese; }
+        public void PrimaryAction()
+        {
+            if (!Ready) return;
+            if (!Calibrated) { Align(); return; }
+            if (Session.State == GameState.Feedback || Session.State == GameState.RoundResult) Next();
+            else Resume();
+        }
+        public void CycleBatDirection()
+        {
+            if (!MenuVisible) return;
+            Pause();
+            BatDirection = Vector3.Dot(BatDirection.normalized, Vector3.forward) > 0.9f ? Vector3.back :
+                Vector3.Dot(BatDirection.normalized, Vector3.back) > 0.9f ? Vector3.up : Vector3.forward;
+            bat.Reset();
+        }
     }
 }

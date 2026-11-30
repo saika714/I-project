@@ -62,11 +62,13 @@ for package, expected in manifest.items():
     require(package in locked and locked[package]["version"] == expected, "Package lock mismatch: " + package)
 
 build = (ROOT / "ProjectSettings/EditorBuildSettings.asset").read_text()
+enabled_scenes = re.findall(r"- enabled: 1\n\s+path: Assets/_SoftballConnect/Scenes/(.+)\.unity", build)
+require(enabled_scenes in (["Bootstrap", "MainMenu", "Stadium_PC"], ["QuestTest"], ["Stadium_VR"]),
+        "Build scene list must select the PC game, Quest test, or VR game: " + repr(enabled_scenes))
 for role, name in enumerate(["Bootstrap", "MainMenu", "Stadium_PC"]):
     scene = MVP / "Scenes" / (name + ".unity")
     data = scene.read_text()
     require("Role: " + str(role) in data, "Incorrect scene role: " + name)
-    require("path: Assets/_SoftballConnect/Scenes/" + name + ".unity" in build, "Scene missing from build: " + name)
     for guid in re.findall(r"guid: ([0-9a-f]{32})", data):
         if not guid.startswith("0000000000000000"):
             require(guid in guids, "Broken scene reference: " + name + " " + guid)

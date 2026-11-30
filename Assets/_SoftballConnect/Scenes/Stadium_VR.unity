@@ -148,7 +148,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 427cc390dd7946fd8431a3e59c4920c1, type: 3}
   m_Name:
   m_EditorClassIdentifier: SoftballConnect.VR::SoftballConnect.VR.QuestGameBootstrap
-  BatDirection: {x: 0, y: 1, z: 0}
+  BatDirection: {x: 0, y: 0, z: 1}
   GripOffset: {x: 0, y: 0, z: 0}
   Config: {fileID: 11400000, guid: a303882b7c6ed4c0d93409346c0cb3c5, type: 2}
 --- !u!4 &2141512549

@@ -31,8 +31,12 @@ namespace SoftballConnect.Presentation
             var go = GameObject.CreatePrimitive(type); go.name = name;
             go.transform.SetParent(parent, false); go.transform.localPosition = position; go.transform.localScale = scale;
             go.GetComponent<Renderer>().sharedMaterial = material;
-            var collider = go.GetComponent<Collider>(); collider.enabled = false;
-            if (UnityEngine.Application.isPlaying) Destroy(collider); else DestroyImmediate(collider);
+            var collider = go.GetComponent<Collider>();
+            if (collider != null)
+            {
+                collider.enabled = false;
+                if (UnityEngine.Application.isPlaying) Destroy(collider); else DestroyImmediate(collider);
+            }
             return go;
         }
 
